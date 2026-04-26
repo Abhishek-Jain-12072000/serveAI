@@ -1,18 +1,18 @@
-# ServeAI
+# AgentBharat
 
 **Turn AI agents into microservices. Deploy, compose, and scale.**
 
 One decorator to make any AI agent a production-ready microservice with REST API, health checks, and auto-generated docs.
 
-[![PyPI version](https://badge.fury.io/py/serveai.svg)](https://pypi.org/project/serveai/)
+[![PyPI version](https://badge.fury.io/py/AgentBharat.svg)](https://pypi.org/project/AgentBharat/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
 ---
 
-## Why ServeAI?
+## Why AgentBharat?
 
-Building AI agents is easy. Deploying them as reliable, scalable services is hard. ServeAI bridges that gap:
+Building AI agents is easy. Deploying them as reliable, scalable services is hard. AgentBharat bridges that gap:
 
 - **One decorator** — `@agent_service` turns any function into a FastAPI microservice
 - **Auto-generated API** — REST endpoints, OpenAPI docs, health checks out of the box
@@ -26,10 +26,10 @@ Building AI agents is easy. Deploying them as reliable, scalable services is har
 ## Installation
 
 ```bash
-pip install serveai
+pip install AgentBharat
 
 # With Redis support for production message bus
-pip install serveai[redis]
+pip install AgentBharat[redis]
 ```
 
 ## Quick Start
@@ -37,7 +37,7 @@ pip install serveai[redis]
 ### 1. Create an Agent Service
 
 ```python
-from serveai import agent_service
+from AgentBharat import agent_service
 
 @agent_service(name="researcher", port=8001)
 async def research(topic: str) -> dict:
@@ -54,7 +54,7 @@ research.serve()
 ### 2. Call It from Anywhere
 
 ```python
-from serveai import AgentClient
+from AgentBharat import AgentClient
 
 client = AgentClient("http://localhost:8001")
 result = await client.run(topic="quantum computing")
@@ -65,7 +65,7 @@ print(result.output)
 ### 3. Chain Agents into Pipelines
 
 ```python
-from serveai import agent_service
+from AgentBharat import agent_service
 
 @agent_service(name="researcher", port=8001)
 async def researcher(topic: str) -> dict:
@@ -88,7 +88,7 @@ print(result.output)
 ### 4. Service Discovery
 
 ```python
-from serveai import ServiceRegistry
+from AgentBharat import ServiceRegistry
 
 registry = ServiceRegistry()
 
@@ -107,7 +107,7 @@ content_services = registry.find_by_tag("content")
 ### 5. Message Bus
 
 ```python
-from serveai.bus import InMemoryBus, Message
+from AgentBharat.bus import InMemoryBus, Message
 
 bus = InMemoryBus()
 
@@ -128,8 +128,8 @@ await bus.publish("research-done", Message.create(
 ### 6. Dashboard
 
 ```python
-from serveai.dashboard import build_dashboard_app
-from serveai import ServiceRegistry
+from AgentBharat.dashboard import build_dashboard_app
+from AgentBharat import ServiceRegistry
 import uvicorn
 
 registry = ServiceRegistry()
@@ -144,7 +144,7 @@ uvicorn.run(app, port=9000)
 ### 7. Typed Contracts
 
 ```python
-from serveai import agent_service, InputSchema, OutputSchema, Contract
+from AgentBharat import agent_service, InputSchema, OutputSchema, Contract
 
 class ResearchInput(InputSchema):
     topic: str
@@ -168,7 +168,7 @@ contract.validate_input({})  # Raises ValueError: Missing required field 'topic'
 ## Architecture
 
 ```
-serveai/
+AgentBharat/
 ├── service.py          # @agent_service decorator & FastAPI service
 ├── client.py           # HTTP client for calling services
 ├── contracts.py        # Typed input/output contracts
@@ -196,8 +196,8 @@ serveai/
 ## Contributing
 
 ```bash
-git clone https://github.com/abhishekjain/serveai.git
-cd serveai
+git clone https://github.com/abhishekjain/AgentBharat.git
+cd AgentBharat
 pip install -e ".[dev]"
 pytest
 ```
